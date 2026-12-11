@@ -22,6 +22,7 @@
 #include "GlueXSensitiveDetectorPS.hh"
 #include "GlueXSensitiveDetectorTPOL.hh"
 #include "GlueXSensitiveDetectorCTOF.hh"
+#include "GlueXSensitiveDetectorKFM.hh"
 
 #include "GlueXDetectorConstruction.hh"
 #include "GlueXDetectorMessenger.hh"
@@ -295,6 +296,7 @@ void GlueXDetectorConstruction::ConstructSDandField()
    GlueXSensitiveDetectorPS* psHandler = 0;
    GlueXSensitiveDetectorTPOL* tpolHandler = 0;
    GlueXSensitiveDetectorCTOF* ctofHandler = 0;
+   GlueXSensitiveDetectorKFM* kfmHandler = 0;
 
    // During geometry building, certain logical volumes were marked as
    // sensitive by adding them to a list. Now we need to go down that
@@ -473,6 +475,13 @@ void GlueXDetectorConstruction::ConstructSDandField()
             SDman->AddNewDetector(psHandler);
          }
          iter->second->SetSensitiveDetector(psHandler);
+      }
+      else if (GlueXSensitiveDetectorKFM::GetSystem(volname) >= 0) {
+         if (kfmHandler == 0) {
+            kfmHandler = new GlueXSensitiveDetectorKFM("kfm");
+            SDman->AddNewDetector(kfmHandler);
+         }
+         iter->second->SetSensitiveDetector(kfmHandler);
       }
       else {
          G4cerr << "Warning from GlueXDetectorConstruction"
